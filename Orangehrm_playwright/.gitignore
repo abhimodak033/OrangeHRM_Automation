@@ -1,0 +1,6 @@
+# Playwright generated files
+logs/
+reports/
+screenshots/
+test-results/
+playwright-report/
