@@ -3,7 +3,7 @@ name: OrangeHRM Selenium CI
 on:
   push:
     branches:
-      -main
+      -  main
 
 jobs:
   selenium-tests:
@@ -14,8 +14,12 @@ jobs:
       #Downloads your repository onto the runner
       - name:  Checkout  code
         uses:  actions/checkout@v4
+      
+
+      # Configures Python 3.12
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          #Configures Python 3.12.  
           python-version: '3.12'
 
       
@@ -42,6 +46,6 @@ jobs:
         if:  always()
         uses:  actions/upload-artifact@v4
         with:
-          name:  selenium-test report
+          name:  selenium-test-report
           path:  selenium-report.html
   
