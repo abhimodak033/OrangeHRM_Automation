@@ -6,10 +6,18 @@ on:
       -  main
       -  'feature/**'
 
+    paths:
+      -  'Orangehrm_playwright/**'
+      -  '.github/workflows/playwright.yml'
+
 
   pull_request:
     branches:
       -  main
+
+    paths:
+      - 'Orangehrm_playwright/**'
+      - '.github/workflows/playwright.yml'
 
 jobs:
   playwright-tests:
