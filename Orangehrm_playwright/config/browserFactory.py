@@ -7,7 +7,7 @@ class BrowserFactory:
         if browser_name.lower() == "chrome":
             browser = playwright.chromium.launch(headless=headless)
         elif browser_name.lower() == "firefox":
-            browser = playwright.firefox.lauch(headless=headless)
+            browser = playwright.firefox.launch(headless=headless)
         elif browser_name.lower == "edge" :
             browser = playwright.chromium.launch(
                 channel = "msedge",
