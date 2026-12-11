@@ -5,9 +5,17 @@ on:
     branches:
       -  main
 
+    paths:
+      -  'Orangehrm_selenium/**'
+      -  '.github/workflows/selenium.yml'
+
   pull_request:
     branches:
       -  main
+
+    paths:
+      -  'Orangehrm_selenium/**'
+      -  '.github/workflows/selenium.yml'
 
 jobs:
   selenium-tests:

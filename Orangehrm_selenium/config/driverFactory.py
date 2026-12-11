@@ -13,7 +13,7 @@ class DriverFactory:
         elif browser.lower() == "firefox":
             driver = webdriver.Firefox()
         else:
-            ValueError(f"Unsupported browser: {browser}")
+            raise ValueError(f"Unsupported browser: {browser}")
             
         driver.implicitly_wait(10)
         
