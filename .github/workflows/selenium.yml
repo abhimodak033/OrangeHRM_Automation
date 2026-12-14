@@ -49,6 +49,8 @@ jobs:
       
       #Executes tests and generates an HTML report.
       - name: Run Selenium tests
+        env:
+          ORANGEHRM_PASSWORD: ${{secrets.ORANGEHRM_PASSWORD}}
         run:  |
           pytest Orangehrm_selenium/tests/ -v --html=selenium-report.html --self-contained-html
 
