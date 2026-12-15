@@ -2,10 +2,10 @@ import pytest
 from config.driverFactory import DriverFactory
 
 @pytest.fixture()
-def page():
+def driver():
     
-    browser =  DriverFactory.getDriver()
+    driver =  DriverFactory.getDriver()
     
-    yield browser
+    yield driver
      
-    browser.quit()
+    driver.quit()

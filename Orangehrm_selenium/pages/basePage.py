@@ -29,3 +29,11 @@ class BasePage:
     
     def get_title(self):
         return self.driver.title
+    
+    def navigate(self,url):
+        self.driver.get(url)
+        
+    def get_attribute(self,locator,attribute):
+        element = self.wait.until(
+            EC.visibility_of_element_located(locator))
+        return element.get_attribute(attribute)
