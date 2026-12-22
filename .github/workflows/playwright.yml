@@ -37,9 +37,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r Orangehrm_playwright/requirements.txt
 
+
+      - name: Install Playwright browsers
+        run: |
+          python -m playwright install --with-deps chromium
+
+
       - name: Validate Python files
         run: |
           python -m compileall -q Orangehrm_playwright
+
+
+      - name: Run Playwright tests
+        env:
+          ORANGEHRM_PASSWORD: ${{secrets.ORANGEHRM_PASSWORD}}
+        run: |
+          pytest Orangehrm_playwright/tests/ -v --html=playwright-report.html --self-contained-html
 
 
       - name:  Playwright HTML report
