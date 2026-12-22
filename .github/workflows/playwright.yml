@@ -41,7 +41,7 @@ jobs:
       - name: Install Playwright browsers
         run: |
           python -m playwright install --with-deps chromium
-          
+
 
       - name: Validate Python files
         run: |
@@ -49,6 +49,8 @@ jobs:
 
 
       - name: Run Playwright tests
+        env:
+          ORANGEHRM_PASSWORD: ${{secrets.ORANGEHRM_PASSWORD}}
         run: |
           pytest Orangehrm_playwright/tests/ -v --html=playwright-report.html --self-contained-html
 
