@@ -42,6 +42,11 @@ jobs:
           python -m compileall -q Orangehrm_playwright
 
 
+      - name: Run Playwright tests
+        run: |
+          pytest Orangehrm_playwright/tests/ -v --html=playwright-report.html --self-contained-html
+
+
       - name:  Playwright HTML report
         if:  always()
         uses:  actions/upload-artifact@v4
